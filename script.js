@@ -22,4 +22,4 @@ document.addEventListener('click',e=>{const d=e.target.closest('[data-topic]'),q
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
 document.getElementById('copyLink').onclick=()=>{if(currentUrl)navigator.clipboard.writeText(currentUrl).then(()=>toast('تم نسخ الرابط')).catch(()=>toast('تعذر النسخ'))};
 function toast(s){const x=document.getElementById('toast');x.textContent=s;x.style.display='block';setTimeout(()=>x.style.display='none',2300)}
-co
+(function(){const p=new URLSearchParams(location.search).get('topic');if(p&&topics.some(t=>t.id===p))showDetail(p)})();
