@@ -11,10 +11,10 @@
 .topic-page{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);margin-top:34px}
 
 /* Page transitions */
-html.js body{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
-html.js body.is-loaded{opacity:1;transform:none}
-html.js body.is-leaving{opacity:0;transform:translateY(-10px);transition:opacity .3s ease,transform .3s ease}
-@media(prefers-reduced-motion:reduce){html.js body,html.js body.is-loaded,html.js body.is-leaving{opacity:1;transform:none;transition:none}}
+html{background:var(--paper)}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+html.js body{animation:pageIn .4s ease both}
+@media(prefers-reduced-motion:reduce){html.js body{animation:none}}
 .topic-hero{height:300px;overflow:hidden}.topic-hero img{width:100%;height:100%;object-fit:cover;display:block}
 .topic-body{padding:30px 34px}
 .topic-actions{display:flex;gap:12px;margin:26px 0;flex-wrap:wrap}
